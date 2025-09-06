@@ -1,0 +1,284 @@
+<!-- ====== PAGE 5 (Final Optimized with Music) ====== -->
+<div id="page5" class="page" style="position: relative; height:100vh; overflow:hidden; background:#0b1e3d; display:flex; align-items:center; justify-content:center;">
+  <!-- Starry sky backdrop -->
+  <div class="stars"></div>
+  <div class="twinkling"></div>
+  <div class="shooting-star"></div>
+
+  <!-- Fireworks Canvas -->
+  <canvas id="fw-canvas" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;"></canvas>
+
+  <!-- Main card -->
+  <div class="final-card">
+    <h1 class="title">Omgg you have a letter</h1>
+    <h2 class="subtitle">Click the 💙 below to open it</h2>
+
+    <!-- Hero GIF -->
+    <div class="hero-gif-wrap">
+      <img src="milky.gif" alt="Us" class="hero-gif" />
+    </div>
+
+    <!-- Buttons -->
+    <div class="btn-group">
+      <button class="btn" onclick="replayFireworks()">Fireworks🎆</button>
+      <button class="btn" onclick="openLetter()">💙</button>
+     </div>
+
+    <p class="footer-note">(THIS IS ONLY FOR MYLO - COPYRIGHT VICTORIA YESNE)</p>
+  </div>
+
+  <!-- Floating hearts -->
+  <div class="hearts" aria-hidden="true"></div>
+
+  <!-- Love letter modal -->
+  <div id="love-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" onclick="closeLetter()"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="love-title">
+      <button class="close" aria-label="Đóng" onclick="closeLetter()">✕</button>
+      <h3 id="love-title">My last words for you…</h3>
+      <p>
+        Mylo thương,
+Cảm ơn anh vì đã đi cùng em qua từng khoảnh khắc, từ bất ngờ nhỏ đến những điều lớn lao em dành riêng cho anh. Mỗi trang em tạo ra đều mang trong đó một chút yêu thương, một chút mong ước và cả nỗi nhớ dành cho anh.
+
+Em luôn tin rằng, chỉ cần có anh, bầu trời dù nhiều mây cũng sẽ rực sáng. Mỗi khi anh cười, tim em lại lặng đi một nhịp vì hạnh phúc. Em mong rằng chúng ta sẽ còn cùng nhau đi qua nhiều mùa sinh nhật nữa, cùng cười, cùng ước mơ, và cùng làm những điều nhỏ bé mà ấm áp như thế này.
+
+Em thương anh rất nhiều.
+Người luôn viết cho anh – Yesne💙      
+      </p>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeLetter()">Close</button>
+        <button class="btn" onclick="replayFireworks(); closeLetter()">🎇</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Music -->
+  <div id="music-toggle">
+    <button onclick="toggleMusic()">🎵</button>
+    <audio id="bg-music" autoplay loop>
+      <source src="track.mp4" type="audio/mpeg">
+      Trình duyệt không hỗ trợ audio.
+    </audio>
+  </div>
+</div>
+
+<!-- ====== STYLES for Page 5 ====== -->
+<style>
+  .stars, .twinkling, .shooting-star { position:absolute; inset:0; pointer-events:none; }
+  .stars { background: transparent url('stars.png') repeat; animation: pan-stars 100s linear infinite; opacity:.6; }
+  .twinkling { background: transparent url('twinkling.png') repeat; animation: twinkle 5s ease-in-out infinite; opacity:.7; }
+  @keyframes pan-stars { from{background-position:0 0;} to{background-position:-10000px 5000px;} }
+  @keyframes twinkle { 0%,100%{opacity:.5;} 50%{opacity:1;} }
+
+  .final-card {
+    position: relative; z-index: 2; width: min(900px, 92vw);
+    background: rgba(255,255,255,0.06); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 24px; padding: 28px; text-align: center; color: #e9f2ff;
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+  .final-card .title { font-size: clamp(24px, 4vw, 40px); margin: 4px 0 6px; }
+  .final-card .subtitle { font-size: clamp(16px, 2.4vw, 22px); margin: 0 0 14px; opacity: .9; }
+
+  .hero-gif-wrap { display:flex; justify-content:center; margin: 10px 0 16px; }
+  .hero-gif { width: min(420px, 70vw); height:auto; border-radius: 18px; border: 1px solid rgba(255,255,255,.2); }
+
+  .btn-group { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin: 10px 0 12px; }
+  .btn { cursor:pointer; border:none; padding: 10px 16px; border-radius: 999px; font-size: 15px; color:#0b1e3d; background:#e9f2ff; transition: transform .08s ease, box-shadow .2s; }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 7px 18px rgba(0,0,0,.25); }
+
+  .mini-grid { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:10px; margin: 10px 0 4px; }
+  .mini-grid img { width:100%; height:92px; object-fit:cover; border-radius:14px; border:1px solid rgba(255,255,255,.15); opacity:.95; transition: transform .25s, opacity .25s; }
+  .mini-grid img:hover { transform: scale(1.05); opacity:1; }
+
+  .footer-note { font-size: 13px; opacity: .85; margin-top: 6px; }
+
+  /* Hearts */
+  .hearts { position:absolute; inset:0; overflow:hidden; z-index:1; pointer-events:none; }
+  .heart { position:absolute; width: 16px; height: 16px; transform: rotate(45deg); background: #ff7aa2; opacity: .85;
+    animation: float-up 6s linear forwards; box-shadow: 0 4px 10px rgba(0,0,0,.25);
+  }
+  .heart:before, .heart:after { content:""; position:absolute; width:16px; height:16px; background:#ff7aa2; border-radius:50%; }
+  .heart:before { left:-8px; }
+  .heart:after { top:-8px; }
+  @keyframes float-up { to { transform: translateY(-120vh) rotate(45deg); opacity:0; } }
+
+  /* Modal */
+  .modal { position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:50; }
+  .modal.show { display:flex; }
+  .modal-backdrop { position:absolute; inset:0; background: rgba(0,0,0,.5); backdrop-filter: blur(2px); }
+  .modal-card { position:relative; width:min(680px, 92vw); background:#0f254b; color:#e9f2ff; border:1px solid rgba(255,255,255,.18); border-radius:20px; padding:22px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+  .modal-card h3 { margin:0 0 10px; font-size: clamp(20px, 3vw, 28px); }
+  .modal-card p { margin:0 0 16px; line-height:1.6; }
+  .modal-card .close { position:absolute; top:10px; right:12px; border:none; background:transparent; color:#e9f2ff; font-size:20px; cursor:pointer; }
+  .modal-actions { display:flex; gap:10px; justify-content:flex-end; }
+
+  #fw-canvas { display:block; }
+
+  #music-toggle {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    z-index: 99;
+  }
+  #music-toggle button {
+    border: none;
+    background: rgba(255,255,255,0.85);
+    border-radius: 50%;
+    width: 46px;
+    height: 46px;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+    transition: transform 0.2s;
+  }
+  #music-toggle button:hover {
+    transform: scale(1.1);
+  }
+
+  @media (max-width: 520px) {
+    .mini-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .mini-grid img { height: 84px; }
+  }
+</style>
+
+<!-- ====== SCRIPTS for Page 5 ====== -->
+<script>
+(function(){
+  const $ = (sel, root=document) => root.querySelector(sel);
+  const page5 = document.getElementById('page5');
+  const fwCanvas = document.getElementById('fw-canvas');
+  const fwCtx = fwCanvas.getContext('2d');
+
+  let fwRAF = null;
+  let bursts = [];
+  let gravity = 0.04;
+
+  function resizeCanvas(){
+    const rect = fwCanvas.getBoundingClientRect();
+    fwCanvas.width = Math.floor(rect.width * devicePixelRatio);
+    fwCanvas.height = Math.floor(rect.height * devicePixelRatio);
+    fwCtx.resetTransform();
+    fwCtx.scale(devicePixelRatio, devicePixelRatio);
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function spawnBurst(x, y) {
+    const colors = ['#ff8a00','#ffd200','#a0e9ff','#b69cff','#ff7aa2','#8be78b'];
+    const count = 60 + Math.floor(Math.random()*40);
+    const parts = [];
+    const hue = colors[Math.floor(Math.random()*colors.length)];
+    for (let i=0;i<count;i++){
+      const angle = (Math.PI*2) * (i/count) + (Math.random()*0.2-0.1);
+      const speed = 2.4 + Math.random()*2.2;
+      parts.push({
+        x, y, vx: Math.cos(angle)*speed, vy: Math.sin(angle)*speed,
+        life: 60+Math.random()*20, color: hue, size: 2+Math.random()*1.8
+      });
+    }
+    bursts.push(parts);
+  }
+
+  function animateFireworks() {
+    fwCtx.clearRect(0,0,fwCanvas.width, fwCanvas.height);
+    fwCtx.fillStyle = 'rgba(0,0,0,0.18)';
+    fwCtx.fillRect(0,0,fwCanvas.width, fwCanvas.height);
+
+    for (let b=bursts.length-1; b>=0; b--){
+      const parts = bursts[b];
+      for (let i=parts.length-1; i>=0; i--){
+        const p = parts[i];
+        p.vy += gravity;
+        p.x += p.vx; p.y += p.vy; p.life--;
+        if (p.life <= 0) { parts.splice(i,1); continue; }
+        fwCtx.beginPath();
+        fwCtx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+        fwCtx.fillStyle = p.color;
+        fwCtx.fill();
+      }
+      if (parts.length === 0) bursts.splice(b,1);
+    }
+    if (bursts.length>0) fwRAF = requestAnimationFrame(animateFireworks);
+    else fwRAF = null;
+  }
+
+  function startFireworksSequence(){
+    const { width, height } = fwCanvas.getBoundingClientRect();
+    const seq = [0, 500, 1000, 1600, 2300];
+    seq.forEach((t)=>{
+      setTimeout(()=>{
+        spawnBurst(Math.random()*width*0.7 + width*0.15, Math.random()*height*0.4 + height*0.2);
+        if (!fwRAF) animateFireworks();
+      }, t);
+    });
+  }
+
+  window.replayFireworks = function(){
+    bursts = [];
+    startFireworksSequence();
+  }
+
+  // Hearts
+  const heartsLayer = $('.hearts', page5);
+  let heartTimer = null;
+  function spawnHeart(){
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.style.left = Math.random()*page5.clientWidth + 'px';
+    h.style.bottom = '-20px';
+    h.style.animationDuration = (4000+Math.random()*4000) + 'ms';
+    heartsLayer.appendChild(h);
+    setTimeout(()=>h.remove(), 9000);
+  }
+  function startHearts(){
+    stopHearts();
+    (function loop(){
+      spawnHeart();
+      heartTimer = setTimeout(loop, 300 + Math.random()*700);
+    })();
+  }
+  function stopHearts(){ if (heartTimer) { clearTimeout(heartTimer); heartTimer=null; } }
+
+  // Modal
+  const modal = document.getElementById('love-modal');
+  window.openLetter = ()=>{ modal.classList.add('show'); modal.setAttribute('aria-hidden','false'); }
+  window.closeLetter = ()=>{ modal.classList.remove('show'); modal.setAttribute('aria-hidden','true'); }
+
+  // Music toggle
+  const bgMusic = document.getElementById('bg-music');
+  let isPlaying = false;
+  window.toggleMusic = function() {
+    if (isPlaying) {
+      bgMusic.pause();
+      isPlaying = false;
+    } else {
+      bgMusic.play();
+      isPlaying = true;
+    }
+  }
+
+  // Auto play music when page5 active
+  const playMusicOnEnter = () => {
+    bgMusic.play().then(() => {
+      isPlaying = true;
+    }).catch(() => {
+      console.log("Autoplay blocked, user must interact first");
+    });
+  };
+
+  // Page enter hook
+  const observer = new MutationObserver(()=>{
+    const isActive = page5.classList.contains('active') || page5.style.display === 'block';
+    if (isActive) { replayFireworks(); startHearts(); playMusicOnEnter(); }
+    else { stopHearts(); }
+  });
+  observer.observe(page5, { attributes:true, attributeFilter:['class','style'] });
+
+  if (page5.classList.contains('active') || getComputedStyle(page5).display !== 'none') {
+    replayFireworks();
+    startHearts();
+    playMusicOnEnter();
+  }
+})();
+</script>
